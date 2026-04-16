@@ -1,0 +1,100 @@
+/* 
+  Estilos globales principales
+  Los estilos de variables están en variables.css
+  Los estilos de componentes están en components.css
+*/
+
+/* Main Container */
+.main-container {
+  min-height: 100vh;
+  background-color: var(--color-background);
+}
+
+/* App wrapper */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary-light);
+  border-radius: var(--border-radius-md);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.breed-card {
+  animation: fadeIn var(--transition-base);
+}
+
+.care-items {
+  animation: fadeIn var(--transition-slow);
+}
+
+.breed-card-section {
+  animation: slideInLeft var(--transition-slow);
+}
+
+.care-section {
+  animation: slideInRight var(--transition-slow);
+}
+
+/* Utilidades adicionales */
+.fade-in {
+  animation: fadeIn var(--transition-base);
+}
+
+/* Asegura que los elementos se ven bien en impresión */
+@media print {
+  .navbar,
+  .analyze-btn,
+  .select-file-btn {
+    display: none;
+  }
+}
